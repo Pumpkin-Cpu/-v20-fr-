@@ -1,0 +1,146 @@
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>VTM V20 - Fiche Personnage FR</title>
+
+  <meta name="description" content="Fiche de personnage Vampire: La Mascarade V20 - Version Française">
+  <meta name="author" content="Aridane J. Mirabal aka Sri7ach1 - Traduction FR Pumpkin-Cpu">
+
+  <link rel="stylesheet" href="./vtmv20_fr.css">
+</head>
+
+<body>
+<main>
+
+<div class="VtM-CharSheet">
+
+<h1 class="vtm-h1">
+  Vampire<br>
+  <span class="subtitle">La Mascarade</span>
+</h1>
+
+<div id="overview" class="row justify-space-between">
+
+<ul id="overview-1" class="col-3">
+  <li><span class="bold">Nom :</span> {{ $nombre }}</li>
+  <li><span class="bold">Joueur :</span> {{ $jugador }}</li>
+  <li><span class="bold">Chronique :</span> {{ $cronica }}</li>
+</ul>
+
+<ul id="overview-2" class="col-3">
+  <li><span class="bold">Nature :</span> {{ $naturaleza }}</li>
+  <li><span class="bold">Demeure :</span> {{ $conducta }}</li>
+  <li><span class="bold">Concept :</span> {{ $concepto }}</li>
+</ul>
+
+<ul id="overview-3" class="col-3">
+  <li><span class="bold">Clan :</span> {{ $clan }}</li>
+  <li><span class="bold">Génération :</span> {{ $generacion }}</li>
+  <li><span class="bold">Sire :</span> {{ $sire }}</li>
+</ul>
+
+</div>
+
+<div id="attributes" class="row justify-space-between">
+
+<h2 class="vtm-h2">Attributs</h2>
+
+<div class="col-3">
+<h3 class="vtm-h3">Physiques</h3>
+<ul>
+<li class="vtm-attribute"><span class="vtm-label">Force</span><div class="points">@for($i=0;$i<$fuerza;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$fuerza;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+<li class="vtm-attribute"><span class="vtm-label">Dextérité</span><div class="points">@for($i=0;$i<$destreza;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$destreza;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+<li class="vtm-attribute"><span class="vtm-label">Vigueur</span><div class="points">@for($i=0;$i<$resistencia;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$resistencia;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+</ul>
+</div>
+
+<div class="col-3">
+<h3 class="vtm-h3">Sociaux</h3>
+<ul>
+<li class="vtm-attribute"><span class="vtm-label">Charisme</span><div class="points">@for($i=0;$i<$carisma;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$carisma;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+<li class="vtm-attribute"><span class="vtm-label">Manipulation</span><div class="points">@for($i=0;$i<$manipulacion;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$manipulacion;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+<li class="vtm-attribute"><span class="vtm-label">Apparence</span><div class="points">@for($i=0;$i<$apariencia;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$apariencia;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+</ul>
+</div>
+
+<div class="col-3">
+<h3 class="vtm-h3">Mentaux</h3>
+<ul>
+<li class="vtm-attribute"><span class="vtm-label">Perception</span><div class="points">@for($i=0;$i<$percepcion;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$percepcion;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+<li class="vtm-attribute"><span class="vtm-label">Intelligence</span><div class="points">@for($i=0;$i<$inteligencia;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$inteligencia;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+<li class="vtm-attribute"><span class="vtm-label">Astuce</span><div class="points">@for($i=0;$i<$astucia;$i++)<i class="fas fa-circle fa-xs"></i>@endfor @for($i=0;$i<5-$astucia;$i++)<i class="far fa-circle fa-xs"></i>@endfor</div></li>
+</ul>
+</div>
+
+</div>
+
+<div id="tracks" class="row justify-space-between">
+
+<div class="col-3">
+
+<h3 class="vtm-h3">Humanité / Voie</h3>
+
+@if($senda)
+<p class="p-center bold">{{ $senda }}</p>
+@endif
+
+<div class="points">
+@for($i=0;$i<$sendaPts;$i++)<i class="fas fa-circle fa-sm"></i>@endfor
+@for($i=0;$i<10-$sendaPts;$i++)<i class="far fa-circle fa-sm"></i>@endfor
+</div>
+
+@if($porte)
+<p class="p-center">Port : {{ $porte }}</p>
+@endif
+
+<h3 class="vtm-h3">Volonté</h3>
+
+<div class="points mb-2">
+@for($i=0;$i<$fzaVoluntad;$i++)<i class="fas fa-circle fa-sm"></i>@endfor
+@for($i=0;$i<10-$fzaVoluntad;$i++)<i class="far fa-circle fa-sm"></i>@endfor
+</div>
+
+<h3 class="vtm-h3">Réserve de sang</h3>
+
+<div id="bloodTrack" class="points mb-2">
+@for($i=0;$i<$sangreConsumida;$i++)<i class="far fa-check-square fa-sm"></i>@endfor
+@for($i=0;$i<$maxSangre-$sangreConsumida;$i++)<i class="far fa-square fa-sm"></i>@endfor
+</div>
+
+<p class="p-center">Sang par tour : {{ $sangrePorTurno }}</p>
+
+</div>
+
+<div class="col-3">
+
+<h3 class="vtm-h3">Santé</h3>
+
+<table id="healthTable">
+<tr><td>Contusionné</td><td></td><td>@if(!$magullado)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+<tr><td>Touché</td><td>-1</td><td>@if(!$lastimado)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+<tr><td>Blessé</td><td>-1</td><td>@if(!$lesionado)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+<tr><td>Gravement blessé</td><td>-2</td><td>@if(!$herido)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+<tr><td>Estropié</td><td>-2</td><td>@if(!$malherido)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+<tr><td>Mutilé</td><td>-5</td><td>@if(!$tullido)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+<tr><td>Incapacité</td><td></td><td>@if(!$incapacitado)<i class="far fa-square"></i>@else<i class="far fa-check-square"></i>@endif</td></tr>
+</table>
+
+<h3 class="vtm-h3">Faiblesse</h3>
+<p class="p-center p-large">{{ $debilidad }}</p>
+
+<h3 class="vtm-h3">Expérience</h3>
+<p class="p-center p-large">{{ $xp }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="./vtmv20_fr.js"></script>
+
+</main>
+</body>
+</html>
